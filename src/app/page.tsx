@@ -377,21 +377,21 @@ export default function HomePage() {
           <BentoCard
             icon={<BarChart3 className="w-5 h-5" />}
             badge={<Badge variant="success">Marketing Agencies</Badge>}
-            title="White-Label Client Portals & Agency Scaling"
-            description="Scale client retainers effortlessly without adding ops headcount. Launch white-labeled client portals on your custom CNAME domain with multi-account Google Ads MCC orchestration and automated executive reports."
+            title="White-Label Client Portals & Role-Scoped Teams"
+            description="Scale client retainers effortlessly. Provision employees with custom multi-role permissions and usage limits, run a unified Ads Workspace, and let clients approve deliverables directly inside their portal."
             footer={
               <ul className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  100% white-labeling with custom CNAME &amp; SSL
+                  Custom employee roles, multi-role assignment &amp; limits
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  Scoped client portals with role-based permissions
+                  Client portal deliverable approvals &amp; change requests
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                  Multi-MCC scaling across 50+ sub-accounts
+                  Unified Ads Workspace &amp; 3-variant Funnel Studio
                 </li>
               </ul>
             }
