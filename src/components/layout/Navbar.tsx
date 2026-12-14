@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { label: "Platform", href: "/services" },
   { label: "Docs & Guide", href: "/docs" },
   { label: "Security", href: "/security" },
-  { label: "Pricing", href: "/pricing" },
+  // { label: "Pricing", href: "/pricing" },
   { label: "Contact", href: "/contact" },
 ];
 
