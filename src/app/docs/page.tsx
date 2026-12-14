@@ -1,150 +1,189 @@
-import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
-const GUIDE_STEPS = [
+const DOC_TOPICS = [
   {
-    step: "01",
-    id: "onboarding",
-    title: "Workspace Onboarding & BYOK Setup",
-    summary: "Verify your email via 6-digit OTP and connect your own Google Ads & Gemini keys.",
-    instructions: [
-      "Open /register and enter your work email to receive a 6-digit OTP (dispatched via SMTP queue or Resend).",
-      "Enter your Google Ads MCC ID (10-digit), Developer Token, and Gemini API Key—encrypted at rest with AES-256-GCM.",
-      "Sign in to the Agency Console to access your isolated multi-tenant workspace.",
+    id: "onboarding-byok",
+    title: "Architecture & BYOK Onboarding",
+    lead: "Multi-tenant agency isolation with Bring-Your-Own-Key (BYOK) encryption.",
+    sections: [
+      {
+        heading: "Two-Step Registration & Email OTP",
+        body: "New agency tenants register at /register. Step 1 dispatches a 6-digit verification code via the local-array SMTP queue (falling back to Resend if configured). Step 2 collects your 10-digit Google Ads MCC ID, Developer Token, and Gemini API Key, encrypting all credentials at rest using AES-256-GCM before provisioning your Admin account.",
+      },
+      {
+        heading: "Global Client Scope",
+        body: "Every workspace view—Campaigns, CRM, and Analytics—respects the global Client Scope selector in the top header, allowing account managers to switch between All Clients or a single client company instantaneously.",
+      },
     ],
-    route: "/register",
-    routeLabel: "Start Onboarding",
   },
   {
-    step: "02",
-    id: "team-roles",
-    title: "Provision Employees with Custom Roles & Limits",
-    summary: "Assign multiple scoped roles, generate dummy passwords, and enforce usage caps.",
-    instructions: [
-      "Go to Administration → Team, Roles & Limits (/admin/team) and open the Roles & Limits tab.",
-      "Use built-in presets (SEO Developer, Outreach & Automation, Media Buyer, Content Manager) or create custom roles with specific module access and daily/resource limits.",
-      "Under Team Members, add an employee, click Generate Dummy Password, and assign one or more roles—their sidebar automatically scopes to their permitted tools.",
+    id: "team-roles-limits",
+    title: "Team, Custom Roles & Limits",
+    lead: "Granular role-based access control (RBAC) for specialized agency employees.",
+    sections: [
+      {
+        heading: "Editable Agency Role Presets",
+        body: "Under Administration → Team, Roles & Limits (/admin/team), Admins can use built-in presets—SEO Developer, Outreach & Automation, Media Buyer (Ads), and Content & Social Manager—or define custom roles from scratch.",
+      },
+      {
+        heading: "Multi-Role Assignment & Dummy Passwords",
+        body: "Employees can be assigned multiple roles simultaneously; their effective permissions are the union of allowed modules and the highest allowed usage limit across assigned roles. Admins can generate a one-click dummy password with a forced password-change flag for fast onboarding.",
+      },
+      {
+        heading: "Per-Role Usage Caps",
+        body: "Each role supports configurable limits for daily SEO crawls, daily outreach emails, maximum funnels, maximum scheduled posts, and record deletion permissions.",
+      },
     ],
-    route: "/services",
-    routeLabel: "Explore Capabilities",
   },
   {
-    step: "03",
     id: "ads-workspace",
-    title: "Manage Campaigns in the Unified Ads Workspace",
-    summary: "Control Google Ads & Meta Ads hierarchies from a single tabbed console.",
-    instructions: [
-      "Open Ad Campaigns → Ads Workspace (/campaigns/workspace) to switch between Campaigns, Ad Groups / Ad Sets, Ads & Creatives, and Asset Groups (PMax).",
-      "Use Campaign Studio (/campaigns/create) to launch Search, PMax, or Meta campaigns without leaving the console.",
-      "Scope any view to a specific client using the header Client Scope selector.",
+    title: "Unified Ads Workspace",
+    lead: "Cross-platform Google Ads and Meta Ads management in a single tabbed hierarchy.",
+    sections: [
+      {
+        heading: "4-Tier Tabbed Navigation",
+        body: "The Ads Workspace (/campaigns/workspace) unifies Campaigns, Ad Groups / Ad Sets, Ads & Creatives, and Asset Groups (PMax) with URL-synced tabs so teams can drill down without losing context.",
+      },
+      {
+        heading: "Campaign Studio & MCC Sync",
+        body: "Launch Google Search, Performance Max, Smart Campaigns, or Meta Campaigns/AdSets/Ads from /campaigns/create. Automated nightly syncs (01:00) and on-demand MCC syncs keep spend, ROAS, CPA, and conversion telemetry current.",
+      },
     ],
-    route: "/services",
-    routeLabel: "See Ads Architecture",
   },
   {
-    step: "04",
-    id: "crm-approvals",
-    title: "CRM Contacts & Client Portal Approvals",
-    summary: "Track leads, attach external meeting links, and collect structured client sign-offs.",
-    instructions: [
-      "Manage contacts and quote requests in CRM & Sales (/crm/contacts and /admin/leads), with optional Google Meet / Microsoft Teams / Calendly links.",
-      "Provision client logins under Client Portal Access (/admin/clients) with rationed ad-account visibility.",
-      "Clients log in to /portal/analytics to view performance, submit change requests, and Approve or Request Changes on deliverables in the Approvals tab.",
+    id: "client-portals-approvals",
+    title: "Client Portals & Approvals",
+    lead: "White-labeled, rationed client visibility with structured deliverable sign-offs.",
+    sections: [
+      {
+        heading: "Rationed Ad-Account Access",
+        body: "Admins provision client logins under /admin/clients and grant visibility to specific Google or Meta ad accounts or individual campaigns. Clients only see data explicitly allocated to them.",
+      },
+      {
+        heading: "Deliverable Approvals & Change Requests",
+        body: "Inside /portal/analytics, clients can switch between Ad Performance, Approvals (to Approve or Request Changes with a note on items in CLIENT_REVIEW), and Request Campaign Change tickets.",
+      },
     ],
-    route: "/contact",
-    routeLabel: "Request Enterprise Access",
   },
   {
-    step: "05",
-    id: "growth-execution",
-    title: "Funnel Studio, SEO Audits & Email Outreach",
-    summary: "Build 400vh+ landing funnels, crawl client sites, and run tracked outreach.",
-    instructions: [
-      "Browse and preview all funnels in Growth Execution → Landing Funnels (/admin/funnels), or create a new one (/admin/funnels/new) with 3 Navbar, 3 Hero, 3 Footer designs, and 6 color themes.",
-      "Run asynchronous technical SEO crawls in Website SEO Audits (/admin/seo) and export CSV or sitemap.xml reports.",
-      "Launch rate-limited cold email campaigns in Email Outreach (/admin/outreach) with open/click/unsubscribe tracking.",
+    id: "crm-and-leads",
+    title: "CRM Contacts & Quote Inbox",
+    lead: "Centralized client records, external meeting links, and public quote intake.",
+    sections: [
+      {
+        heading: "Contacts 360° & External Meetings",
+        body: "Manage leads and client contacts in /crm/contacts with full activity timelines. Attach external meeting links (Google Meet, Microsoft Teams, Zoom, or Calendly) directly to deals and tasks for one-click joining.",
+      },
+      {
+        heading: "Public Quote Form",
+        body: "Unauthenticated prospects can submit project briefs and file attachments via /request-quote, which route directly into the agency Quote Form Inbox (/admin/leads).",
+      },
     ],
-    route: "/register",
-    routeLabel: "Launch Your Console",
+  },
+  {
+    id: "funnel-studio",
+    title: "Scroll-Story Funnel Studio",
+    lead: "High-converting 400vh+ landing funnels with live iframe preview and Vercel Blob media.",
+    sections: [
+      {
+        heading: "Dedicated List & Streamlined Creator",
+        body: "Browse, search, and preview all funnels in /admin/funnels, or create a new funnel in /admin/funnels/new with a clear mode banner so you always know whether you are creating or editing.",
+      },
+      {
+        heading: "3x3x3 Layout Variants & 6 Color Themes",
+        body: "Customize every funnel with 3 Navbar designs (Elastic max-w-9/12, Full-Screen Minimal, Frosted Glass), 3 Hero layouts (Background Picture, 2-Aside Content + Pic, Content-Heavy), 3 Footer designs, and 6 modern color themes.",
+      },
+    ],
+  },
+  {
+    id: "seo-and-outreach",
+    title: "SEO Crawler & Email Outreach",
+    lead: "Worker-thread technical SEO audits and rate-limited cold email campaigns.",
+    sections: [
+      {
+        heading: "Asynchronous SEO Audits",
+        body: "Enqueue multi-page website crawls in /admin/seo powered by a bounded Worker Thread pool. Inspect issues in a slide-over drawer and export CSV or sitemap.xml reports.",
+      },
+      {
+        heading: "Tracked Email Outreach",
+        body: "Import contacts, compose sequences, and monitor open, click, and unsubscribe events in /admin/outreach backed by Resend and Svix-verified webhooks.",
+      },
+    ],
   },
 ];
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-      <div className="mx-auto max-w-6xl px-6 py-24">
-        <div className="max-w-2xl space-y-3 border-b border-zinc-200 dark:border-zinc-800 pb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
-            Platform Documentation
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Step-by-Step Agency Console Guide
-          </h1>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Follow these five steps to configure your workspace, scope your team, and run client
-            campaigns end-to-end.
-          </p>
-        </div>
+    <>
+      <Navbar />
+      <main className="min-h-screen bg-white pt-24 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+        <div className="mx-auto max-w-6xl px-6 py-14">
+          <div className="max-w-3xl space-y-3 border-b border-zinc-200 pb-10 dark:border-zinc-800">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
+              Documentation &amp; Reference
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              OmniPulse Agency Console Guide
+            </h1>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
+              Complete feature-by-feature reference for configuring your multi-tenant workspace,
+              scoping employee roles, and operating client campaigns.
+            </p>
+          </div>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
-          <aside className="lg:col-span-4">
-            <div className="sticky top-24 space-y-2 border-l-2 border-zinc-200 dark:border-zinc-800 pl-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                On this page
-              </p>
-              {GUIDE_STEPS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className="block py-1.5 text-sm text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white transition"
+          <div className="mt-12 grid gap-12 lg:grid-cols-12">
+            <aside className="lg:col-span-4">
+              <nav
+                aria-label="Documentation topics"
+                className="sticky top-28 space-y-1 border-l-2 border-zinc-200 pl-4 dark:border-zinc-800"
+              >
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+                  Features &amp; Modules
+                </p>
+                {DOC_TOPICS.map((topic) => (
+                  <a
+                    key={topic.id}
+                    href={`#${topic.id}`}
+                    className="block rounded-md px-2 py-1.5 text-sm text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
+                  >
+                    {topic.title}
+                  </a>
+                ))}
+              </nav>
+            </aside>
+
+            <div className="space-y-16 lg:col-span-8">
+              {DOC_TOPICS.map((topic) => (
+                <article
+                  key={topic.id}
+                  id={topic.id}
+                  className="scroll-mt-28 border-b border-zinc-200 pb-14 last:border-0 dark:border-zinc-800"
                 >
-                  <span className="mr-2 font-mono text-xs text-indigo-600 dark:text-indigo-400">
-                    {item.step}
-                  </span>
-                  {item.title}
-                </a>
+                  <h2 className="text-2xl font-bold tracking-tight">{topic.title}</h2>
+                  <p className="mt-2 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+                    {topic.lead}
+                  </p>
+
+                  <div className="mt-6 space-y-6">
+                    {topic.sections.map((sec) => (
+                      <div key={sec.heading} className="space-y-1.5">
+                        <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                          {sec.heading}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                          {sec.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
               ))}
             </div>
-          </aside>
-
-          <div className="space-y-14 lg:col-span-8">
-            {GUIDE_STEPS.map((item) => (
-              <section
-                key={item.id}
-                id={item.id}
-                className="scroll-mt-24 border-b border-zinc-200 dark:border-zinc-800 pb-12 last:border-0"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="rounded-md bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 font-mono text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                    STEP {item.step}
-                  </span>
-                  <h2 className="text-xl font-semibold tracking-tight">{item.title}</h2>
-                </div>
-                <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{item.summary}</p>
-
-                <ol className="mt-5 space-y-3">
-                  {item.instructions.map((line, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm leading-relaxed">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ol>
-
-                <div className="mt-5">
-                  <Link
-                    href={item.route}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
-                  >
-                    {item.routeLabel}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </section>
-            ))}
           </div>
         </div>
-      </div>
-    </div>
+      </main>
+      <Footer />
+    </>
   );
 }

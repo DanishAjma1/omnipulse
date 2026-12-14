@@ -86,7 +86,7 @@ export function NestedScrollytelling() {
       aria-label="Interactive platform telemetry revolver"
       className="relative h-[500vh] bg-zinc-50 dark:bg-[#0A0A0A]"
     >
-      <div className="sticky top-0 flex h-screen flex-col items-center overflow-hidden pt-16 pb-5">
+      <div className="sticky top-0 flex h-screen flex-col items-center overflow-hidden pt-24 pb-5">
         {/* Ambient radial backdrop */}
         <div
           aria-hidden

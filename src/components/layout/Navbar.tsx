@@ -16,7 +16,7 @@ const CONSOLE_LOGIN_URL =
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Platform", href: "/services" },
+  { label: "Services", href: "/services" },
   { label: "Docs & Guide", href: "/docs" },
   { label: "Security", href: "/security" },
   // { label: "Pricing", href: "/pricing" },
