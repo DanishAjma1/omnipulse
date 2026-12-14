@@ -216,7 +216,10 @@ export default function RegisterPage() {
       window.localStorage.removeItem(ONBOARDING_STORAGE_KEY);
       setCompletionInfo({
         consoleLoginUrl:
-          result.consoleLoginUrl || "http://localhost:5173/login",
+          result.consoleLoginUrl ||
+          (process.env.NODE_ENV === "production"
+            ? "https://omnipulse-agency-console.vercel.app/login"
+            : "http://localhost:5173/login"),
         tenantName: result.tenant.name,
       });
 
@@ -345,7 +348,11 @@ export default function RegisterPage() {
                     Create Your Workspace
                   </h2>
                   <a
-                    href="http://localhost:5173/login"
+                    href={
+                      process.env.NODE_ENV === "production"
+                        ? "https://omnipulse-agency-console.vercel.app/login"
+                        : "http://localhost:5173/login"
+                    }
                     className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
                   >
                     Console Sign In &rarr;

@@ -35,7 +35,7 @@ const ACTS: SecurityAct[] = [
       "Every credential submitted during onboarding or Settings updates is encrypted immediately using authenticated AES-256-GCM with unique initialization vectors and auth tags. API responses return masked previews only, and rotating keys requires live password re-verification.",
     proofs: [
       "Unique random 12-byte IV + 16-byte GCM authentication tag per secret",
-      "On-demand Google OAuth access token exchange — zero background polling",
+      "On-demand Google OAuth access token exchange, zero background polling",
       "Masked read endpoints (GET /settings/google-credentials)",
     ],
   },
@@ -56,7 +56,7 @@ const ACTS: SecurityAct[] = [
     title: "Granular Admin, Manager & Client Guardrails",
     lead: "Delegate daily operations to Managers without exposing cards or financial deep-dives.",
     description:
-      "Add optional Manager accounts for media buyers and account managers. Managers operate CRM pipelines, Scroll-Story Funnels, SEO crawlers, and Outreach freely—while strict middleware blocks Payment Methods, Credential Vaults, and Cross-Client Deep-Dive ledgers.",
+      "Add optional Manager accounts for media buyers and account managers. Managers operate CRM pipelines, Scroll-Story Funnels, SEO crawlers, and Outreach freely, while strict middleware blocks Payment Methods, Credential Vaults, and Cross-Client Deep-Dive ledgers.",
     proofs: [
       "ADMIN_ONLY gate on /settings/billing/* and card setup sessions",
       "ADMIN_ONLY gate on /analytics/deep-dive cross-client financial tables",

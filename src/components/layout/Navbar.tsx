@@ -9,10 +9,15 @@ import { useTheme } from "../theme/ThemeProvider";
 import { Button } from "../ui/Button";
 import { cn } from "@/lib/utils";
 
+const DEFAULT_CONSOLE_URL =
+  process.env.NODE_ENV === "production"
+    ? "https://omnipulse-agency-console.vercel.app"
+    : "http://localhost:5173";
+
 const CONSOLE_LOGIN_URL =
   process.env.NEXT_PUBLIC_CONSOLE_URL?.replace(/\/$/, "")
     ? `${process.env.NEXT_PUBLIC_CONSOLE_URL.replace(/\/$/, "")}/login`
-    : "http://localhost:5173/login";
+    : `${DEFAULT_CONSOLE_URL}/login`;
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },

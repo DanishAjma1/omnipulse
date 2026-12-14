@@ -32,7 +32,7 @@ const STAGES: LoopStage[] = [
   {
     tag: "STAGE 01 // PROOF-FIRST OUTREACH",
     replaces: "Replaces Apollo.io + Standalone SEO Crawlers",
-    title: "Win Replies with Live Technical SEO Audits—Not Generic Spam",
+    title: "Win Replies with Live Technical SEO Audits, Not Generic Spam",
     body: "Before sending a single cold email, crawl the prospect's domain with our Worker-Thread SEO Engine, generate their health score and XML sitemap, and dispatch personalized Resend sequences verified via Svix webhooks.",
     metrics: [
       { label: "Avg Open Rate", value: "68.4%" },
@@ -44,7 +44,7 @@ const STAGES: LoopStage[] = [
     tag: "STAGE 02 // SCROLL-STORY CONVERSION",
     replaces: "Replaces ClickFunnels + Unbounce",
     title: "Convert Clicks on 400vh+ Scroll-Story Funnels Hosted on Vercel Blob",
-    body: "Deploy Obsidian Command, Swiss Daylight Studio, or Velocity Matrix HUD templates in seconds—complete with distinct navbars, 12 equal-spaced removable chapters, sandboxed live editing, and zero AI wait time.",
+    body: "Deploy Obsidian Command, Swiss Daylight Studio, or Velocity Matrix HUD templates in seconds, complete with distinct navbars, 12 equal-spaced removable chapters, sandboxed live editing, and zero AI wait time.",
     metrics: [
       { label: "Scroll Depth", value: "400vh+" },
       { label: "Removable Acts", value: "12 Sections" },
@@ -66,7 +66,7 @@ const STAGES: LoopStage[] = [
     tag: "STAGE 04 // RETENTION & ROLE GOVERNANCE",
     replaces: "Replaces AgencyAnalytics + Expensive Per-Seat CRMs",
     title: "Empower Managers Safely & Retain Clients with Rationed Portals",
-    body: "Let optional Managers run daily campaigns, funnels, and outreach while blocking Billing Cards, API Keys, and Deep-Dive ledgers—and give every external ad client a clean, strictly rationed reporting portal.",
+    body: "Let optional Managers run daily campaigns, funnels, and outreach while blocking Billing Cards, API Keys, and Deep-Dive ledgers, and give every external ad client a clean, strictly rationed reporting portal.",
     metrics: [
       { label: "Role Tiers", value: "Admin · Mgr · Client" },
       { label: "Token Vault", value: "AES-256-GCM" },
