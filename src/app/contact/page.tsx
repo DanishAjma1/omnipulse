@@ -125,10 +125,10 @@ export default function ContactPage() {
                     Technical Support
                   </h4>
                   <a
-                    href="mailto:support@omnipulse.io"
+                    href="mailto:danishajmalbutt@gmail.com"
                     className="text-base font-semibold text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                   >
-                    support@omnipulse.io
+                    danishajmalbutt@gmail.com
                   </a>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     For active workspaces, bug reports, and API questions
@@ -146,10 +146,10 @@ export default function ContactPage() {
                     Enterprise Sales
                   </h4>
                   <a
-                    href="mailto:sales@omnipulse.io"
+                    href="mailto:danishajmalbutt@gmail.com"
                     className="text-base font-semibold text-zinc-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                   >
-                    sales@omnipulse.io
+                    danishajmalbutt@gmail.com
                   </a>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     For multi-MCC holding companies and custom SLAs

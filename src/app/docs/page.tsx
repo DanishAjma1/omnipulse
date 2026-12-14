@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
@@ -13,7 +16,7 @@ const DOC_TOPICS = [
       },
       {
         heading: "Global Client Scope",
-        body: "Every workspace view—Campaigns, CRM, and Analytics—respects the global Client Scope selector in the top header, allowing account managers to switch between All Clients or a single client company instantaneously.",
+        body: "Every workspace view, Campaigns, CRM, and Analytics, respects the global Client Scope selector in the top header, allowing account managers to switch between All Clients or a single client company instantaneously.",
       },
     ],
   },
@@ -24,7 +27,7 @@ const DOC_TOPICS = [
     sections: [
       {
         heading: "Editable Agency Role Presets",
-        body: "Under Administration → Team, Roles & Limits (/admin/team), Admins can use built-in presets—SEO Developer, Outreach & Automation, Media Buyer (Ads), and Content & Social Manager—or define custom roles from scratch.",
+        body: "Under Administration → Team, Roles & Limits (/admin/team), Admins can use built-in presets, SEO Developer, Outreach & Automation, Media Buyer (Ads), and Content & Social Manager, or define custom roles from scratch.",
       },
       {
         heading: "Multi-Role Assignment & Dummy Passwords",
@@ -114,6 +117,33 @@ const DOC_TOPICS = [
 ];
 
 export default function DocsPage() {
+  const [activeId, setActiveId] = useState<string>(DOC_TOPICS[0].id);
+
+  useEffect(() => {
+    const hash = window.location.hash.replace("#", "");
+    if (hash && DOC_TOPICS.some((t) => t.id === hash)) {
+      setActiveId(hash);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0.05 }
+    );
+
+    for (const topic of DOC_TOPICS) {
+      const el = document.getElementById(topic.id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <Navbar />
@@ -141,15 +171,23 @@ export default function DocsPage() {
                 <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                   Features &amp; Modules
                 </p>
-                {DOC_TOPICS.map((topic) => (
-                  <a
-                    key={topic.id}
-                    href={`#${topic.id}`}
-                    className="block rounded-md px-2 py-1.5 text-sm text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
-                  >
-                    {topic.title}
-                  </a>
-                ))}
+                {DOC_TOPICS.map((topic) => {
+                  const isActive = activeId === topic.id;
+                  return (
+                    <a
+                      key={topic.id}
+                      href={`#${topic.id}`}
+                      onClick={() => setActiveId(topic.id)}
+                      className={`block rounded-md px-2 py-1.5 text-sm transition ${
+                        isActive
+                          ? "bg-indigo-50 font-semibold text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400"
+                          : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white"
+                      }`}
+                    >
+                      {topic.title}
+                    </a>
+                  );
+                })}
               </nav>
             </aside>
 
