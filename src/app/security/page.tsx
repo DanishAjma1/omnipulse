@@ -224,7 +224,7 @@ export default function SecurityPage() {
               icon={<KeyRound className="w-5 h-5" />}
               badge={<Badge variant="brand">Privacy Commitment</Badge>}
               title="First-Party Data Privacy"
-              description="Your client lists, campaign metrics, and API credentials belong 100% to your workspace—never resold, pooled, or used to train external models."
+              description="Your client lists, campaign metrics, and API credentials belong 100% to your workspace, never resold, pooled, or used to train external models."
             >
               <ul className="mt-3 space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
                 <li className="flex items-center gap-2">

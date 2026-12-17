@@ -89,7 +89,7 @@ export default function ServicesPage() {
               Hands-Off Local Ads &amp; Lead Generation
             </h2>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Launch geo-targeted Search and Performance Max campaigns with automated lead generation funnels, daily spend guardrails, and turnkey call and form capture—zero ad manager complexity required.
+              Launch geo-targeted Search and Performance Max campaigns with automated lead generation funnels, daily spend guardrails, and turnkey call and form capture, zero ad manager complexity required.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 space-y-2">

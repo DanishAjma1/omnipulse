@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "OmniPulse Documentation & Interactive Console Playbook",
     description:
-      "Master every Agency Console workflow—from AES-256-GCM BYOK onboarding and Google Ads MCC syncing to Scroll-Story Funnels, SEO crawlers, and rationed Client Portals.",
+      "Master every Agency Console workflow, from AES-256-GCM BYOK onboarding and Google Ads MCC syncing to Scroll-Story Funnels, SEO crawlers, and rationed Client Portals.",
     url: "https://omnipulse.io/docs",
   },
 };

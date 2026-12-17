@@ -269,7 +269,7 @@ export default function RegisterPage() {
             </h1>
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
               Your Google Ads Developer Token &amp; OAuth credentials are
-              encrypted with AES-256-GCM at rest—with zero credit card or
+              encrypted with AES-256-GCM at rest, with zero credit card or
               subscription checkout gate.
             </p>
           </div>

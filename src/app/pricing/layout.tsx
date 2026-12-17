@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title:
     "Workspace Editions & Plans • Free BYOK Onboarding, Agency Scale & Enterprise",
   description:
-    "Compare OmniPulse workspace editions for local businesses, scaling marketing agencies, and global brands—featuring zero subscription checkout friction, BYOK credential ownership, 400vh+ Scroll-Story Funnels, and white-label client portals.",
+    "Compare OmniPulse workspace editions for local businesses, scaling marketing agencies, and global brands, featuring zero subscription checkout friction, BYOK credential ownership, 400vh+ Scroll-Story Funnels, and white-label client portals.",
   keywords: [
     "marketing agency workspace editions",
     "BYOK Google Ads MCC platform",

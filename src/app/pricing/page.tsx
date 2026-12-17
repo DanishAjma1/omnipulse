@@ -172,13 +172,13 @@ const FAQ_ITEMS = [
     id: "faq-2",
     question: "How does Bring-Your-Own-Key (BYOK) keep costs predictable?",
     answer:
-      "Instead of marking up your ad spend, email volume, or team seats, OmniPulse connects directly to your own Google Ads Developer Token, Meta System Token, Resend API key, and Vercel Blob store—encrypted at rest with AES-256-GCM.",
+      "Instead of marking up your ad spend, email volume, or team seats, OmniPulse connects directly to your own Google Ads Developer Token, Meta System Token, Resend API key, and Vercel Blob store, encrypted at rest with AES-256-GCM.",
   },
   {
     id: "faq-3",
     question: "Can I invite Managers without exposing sensitive client financials?",
     answer:
-      "Yes. Agency Pro and Enterprise support optional Manager accounts that can run daily campaigns, 400vh+ Scroll-Story Funnels, SEO crawls, and Outreach—while strict server-side RBAC blocks access to credential vaults and cross-client financial deep-dives.",
+      "Yes. Agency Pro and Enterprise support optional Manager accounts that can run daily campaigns, 400vh+ Scroll-Story Funnels, SEO crawls, and Outreach, while strict server-side RBAC blocks access to credential vaults and cross-client financial deep-dives.",
   },
   {
     id: "faq-4",
@@ -213,7 +213,7 @@ export default function PricingPage() {
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed">
             Deploy the complete OmniPulse Agency Console with your own encrypted
-            API credentials—no subscription checkout walls, no per-seat taxes,
+            API credentials, no subscription checkout walls, no per-seat taxes,
             and zero surprise trial auto-charges.
           </p>
         </div>
