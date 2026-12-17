@@ -553,7 +553,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <span className="text-[11px] font-mono text-zinc-400">
-                  Oct 13 – Nov 11, 2026
+                  Oct 13 to Nov 11, 2026
                 </span>
               </div>
 

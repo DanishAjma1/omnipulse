@@ -27,7 +27,7 @@ function RevolverCard({
   const angle = index * RING_STEP;
 
   // Parent ring is shifted back by -RADIUS, so the active front card sits at Z = 0
-  // (exact 1:1 pixel ratio — zero perspective magnification blur).
+  // (exact 1:1 pixel ratio, zero perspective magnification blur).
   const transform = useTransform(
     theta,
     (t) =>

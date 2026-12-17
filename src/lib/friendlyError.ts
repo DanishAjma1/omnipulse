@@ -7,7 +7,7 @@ export type FriendlyErrorContext =
   | "general";
 
 export const DEFAULT_CREDENTIAL_MESSAGE =
-  "Please check your credentials — are they valid?";
+  "Please check your credentials and confirm they are valid.";
 
 export class UserFriendlyError extends Error {
   constructor(message: string = DEFAULT_CREDENTIAL_MESSAGE) {
@@ -51,31 +51,31 @@ export function toFriendlyCredentialMessage(
   const raw = extractRawText(error);
 
   if (status === 409 || /already\s+(exists|registered)/i.test(raw)) {
-    return "This email is already registered. Please check your credentials — are they valid?";
+    return "This email is already registered. Please check your credentials and confirm they are valid.";
   }
 
   if (status === 429 || /too\s+many|rate[\s_-]?limit/i.test(raw)) {
-    return "Too many attempts. Please wait a moment and check your credentials — are they valid?";
+    return "Too many attempts. Please wait a moment and verify your credentials.";
   }
 
   if (context === "verify_otp") {
-    return "Invalid or expired verification code. Please check your credentials — are they valid?";
+    return "Invalid or expired verification code. Please check your credentials and try again.";
   }
 
   if (context === "send_otp") {
-    return "Unable to send verification code. Please check your email and credentials — are they valid?";
+    return "Unable to send verification code. Please check your email and credentials.";
   }
 
   if (context === "card") {
-    return "Unable to verify payment details. Please check your credentials — are they valid?";
+    return "Unable to verify payment details. Please check your credentials.";
   }
 
   if (context === "contact") {
-    return "Unable to submit your inquiry right now. Please check your details — are they valid?";
+    return "Unable to submit your inquiry right now. Please check your details and try again.";
   }
 
   if (/verification\s+(token|session)|re-?verify/i.test(raw)) {
-    return "Email verification expired. Please re-verify your email and check your credentials — are they valid?";
+    return "Email verification expired. Please re-verify your email and try again.";
   }
 
   return DEFAULT_CREDENTIAL_MESSAGE;

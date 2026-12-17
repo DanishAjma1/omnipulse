@@ -45,7 +45,7 @@ const SIGNAL_BUS = [
 ] as const;
 
 /**
- * PLATFORM SCROLL STORY (Part 1) — Philosophy: "3D Cylindrical Revolver + Live Telemetry Signal Bus"
+ * PLATFORM SCROLL STORY (Part 1) | Philosophy: "3D Cylindrical Revolver + Live Telemetry Signal Bus"
  * - 3D Y-axis rotating card ring at top paired with interactive SVG product telemetry below
  * - Clickable Signal Bus pill switcher jumps directly to any engine phase along the 500vh track
  */

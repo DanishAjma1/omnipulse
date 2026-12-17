@@ -5,7 +5,7 @@ import { Sparkles } from "lucide-react";
 import { useRamp, type Progress } from "./timeline";
 
 const FIELDS = [
-  { label: "Campaign name", value: "Summer Launch — PMax" },
+  { label: "Campaign name", value: "Summer Launch: PMax" },
   { label: "Daily budget", value: "$150.00" },
   { label: "Final URL", value: "https://acme-store.com" },
   { label: "Bidding strategy", value: "Maximize conversion value" },

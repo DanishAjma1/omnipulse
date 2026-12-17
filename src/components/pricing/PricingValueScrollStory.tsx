@@ -12,7 +12,7 @@ import { ArrowRight, Building2, Coins, Scale, TrendingUp, Users } from "lucide-r
 import { Badge } from "@/components/ui/Badge";
 
 /**
- * PRICING SCROLL STORY — Philosophy: "Panoramic Horizontal Filmstrip + Live Margin Receipt"
+ * PRICING SCROLL STORY | Philosophy: "Panoramic Horizontal Filmstrip + Live Margin Receipt"
  * Vertical scroll drives a continuous horizontal camera pan (`x: 0% -> -75%`) across four
  * side-by-side economic scale stages, while a docked bottom Unit-Economics Ledger recalculates
  * SaaS seat taxes, middleman markups, and retained agency margin in real time.
@@ -33,11 +33,11 @@ interface EconomicPanel {
 const PANELS: EconomicPanel[] = [
   {
     stage: " LEDGER 01 / 04",
-    scaleBand: "1 – 5 Ad Accounts • Solo & Local Launch",
+    scaleBand: "1 to 5 Ad Accounts • Solo & Local Launch",
     edition: "Starter Edition",
     headline: "Validate Real Client Campaigns Before Spending a Dollar on Software.",
     summary:
-      "Traditional marketing stacks charge $300+/month before you land your first retainer. Starter removes subscription gates entirely—connect your own keys and pay zero platform fee.",
+      "Traditional marketing stacks charge $300+/month before you land your first retainer. Starter removes subscription gates entirely. Connect your own keys and pay zero platform fee.",
     traditionalCost: "$340 / mo",
     omnipulseCost: "$0 Platform Fee",
     retainedAnnual: "$4,080 / yr kept",
@@ -49,11 +49,11 @@ const PANELS: EconomicPanel[] = [
   },
   {
     stage: "LEDGER 02 / 04",
-    scaleBand: "5 – 25 Retainers • Growing Agency Team",
+    scaleBand: "5 to 25 Retainers • Growing Agency Team",
     edition: "Agency Pro",
     headline: "Add Media Buyers & Unlimited Client Portals With Zero Seat Tax.",
     summary:
-      "Most agency platforms penalize headcount growth with $49–$99 per staff login and per-dashboard surcharges. OmniPulse decouples team size and client count from software billing.",
+      "Most agency platforms penalize headcount growth with $49 to $99 per staff login and per-dashboard surcharges. OmniPulse decouples team size and client count from software billing.",
     traditionalCost: "$1,180 / mo",
     omnipulseCost: "$0 Seat Surcharge",
     retainedAnnual: "$14,160 / yr kept",
@@ -67,15 +67,15 @@ const PANELS: EconomicPanel[] = [
     stage: "LEDGER 03 / 04",
     scaleBand: "High-Volume Outreach & Media • Wholesale Pass-Through",
     edition: "Pure BYOK Math",
-    headline: "Pay Infrastructure Providers at Face Value—Never 4x Credit Markups.",
+    headline: "Pay Infrastructure Providers at Face Value, Never 4x Credit Markups.",
     summary:
-      "Bundled SaaS tools buy Resend emails and cloud storage for pennies, then resell them to you inside 'credit packs' at 300%–500% markup. BYOK routes straight to your own provider accounts.",
+      "Bundled SaaS tools buy Resend emails and cloud storage for pennies, then resell them to you inside 'credit packs' at 300% to 500% markup. BYOK routes straight to your own provider accounts.",
     traditionalCost: "3.8x Credit Markup",
     omnipulseCost: "1.0x Wholesale",
     retainedAnnual: "100% Margin Kept",
     lineItems: [
       { label: "Outbound email volume", legacy: "$0.004 / credit", byok: "Direct Resend rate" },
-      { label: "Ad spend percentage cut", legacy: "1.5% – 3% of media", byok: "0.00% Forever" },
+      { label: "Ad spend percentage cut", legacy: "1.5% to 3% of media", byok: "0.00% Forever" },
       { label: "Funnel media CDN hosting", legacy: "Tiered bandwidth add-on", byok: "Own Vercel Blob" },
     ],
   },

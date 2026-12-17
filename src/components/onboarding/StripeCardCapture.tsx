@@ -57,7 +57,7 @@ function LiveStripeCardForm({
       }
 
       if (result.setupIntent?.status !== "succeeded") {
-        setCardError("Additional authentication required — please check your credentials, are they valid?");
+        setCardError("Additional authentication required. Please check your credentials and confirm they are valid.");
         return;
       }
 
@@ -132,7 +132,7 @@ function SandboxCardForm({
     e.preventDefault();
     const digits = cardNumber.replace(/\D/g, "");
     if (!cardHolder.trim() || digits.length < 12 || !/^\d{2}\/\d{2}$/.test(expiry) || cvc.trim().length < 3) {
-      setError("Enter a valid cardholder name, 12–16 digit card number, MM/YY expiry, and 3–4 digit CVC.");
+      setError("Enter a valid cardholder name, 12 to 16 digit card number, MM/YY expiry, and 3 to 4 digit CVC.");
       return;
     }
     setError(null);

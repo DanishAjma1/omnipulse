@@ -43,7 +43,7 @@ const NODES: NodeData[] = [
     eyebrow: "04 · Sovereign Exit Rights",
     title: "Complete Data Portability & Self-Hosted Option",
     lead: "Zero Vendor Lock-In by Design.",
-    body: "Your API keys, CRM contacts, XML sitemaps, and campaign structures belong to you—with a direct path to dedicated single-tenant or self-hosted source ownership whenever compliance demands it.",
+    body: "Your API keys, CRM contacts, XML sitemaps, and campaign structures belong to you, with a direct path to dedicated single-tenant or self-hosted source ownership whenever compliance demands it.",
     visual: <NeuralVisual />,
   },
 ];

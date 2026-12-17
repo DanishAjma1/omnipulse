@@ -38,10 +38,10 @@ const NODES = [
 ] as const;
 
 const COHORT_ROWS = [
-  ["Google PMax — Retail Feed", "68,420", "9,440 (13.8%)", "2,812 (29.8%)", "$95.01", "$214,600", "6.42x"],
-  ["Google Search — High Intent RSA", "42,190", "6,118 (14.5%)", "1,890 (30.9%)", "$84.20", "$136,400", "5.88x"],
-  ["Demand Gen — Lookalike Video", "24,800", "2,752 (11.1%)", "640 (23.3%)", "$112.40", "$41,200", "4.15x"],
-  ["Meta Retargeting — Dynamic Catalog", "13,510", "1,500 (11.1%)", "418 (27.9%)", "$78.90", "$20,600", "5.12x"],
+  ["Google PMax: Retail Feed", "68,420", "9,440 (13.8%)", "2,812 (29.8%)", "$95.01", "$214,600", "6.42x"],
+  ["Google Search: High Intent RSA", "42,190", "6,118 (14.5%)", "1,890 (30.9%)", "$84.20", "$136,400", "5.88x"],
+  ["Demand Gen: Lookalike Video", "24,800", "2,752 (11.1%)", "640 (23.3%)", "$112.40", "$41,200", "4.15x"],
+  ["Meta Retargeting: Dynamic Catalog", "13,510", "1,500 (11.1%)", "418 (27.9%)", "$78.90", "$20,600", "5.12x"],
 ] as const;
 
 function FunnelNode({

@@ -185,7 +185,7 @@ export default function ContactPage() {
                     Operating Hours
                   </h4>
                   <p className="text-sm font-semibold text-zinc-900 dark:text-white">
-                    Monday – Friday: 24/5 Global Coverage
+                    Monday to Friday: 24/5 Global Coverage
                   </p>
                   <p className="text-xs text-zinc-500 mt-0.5">
                     Weekend critical PagerDuty emergency response for Enterprise

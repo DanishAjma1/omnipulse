@@ -11,7 +11,7 @@ import {
 import { Badge } from "@/components/ui/Badge";
 
 /**
- * PLATFORM SCROLL STORY (Part 2) — Philosophy: "3D Tactile Stacked Browser-Deck Peel"
+ * PLATFORM SCROLL STORY (Part 2) | Philosophy: "3D Tactile Stacked Browser-Deck Peel"
  * Three physical browser windows sit layered in 3D depth on a drafting stage.
  * As you scroll through each window's segment:
  *  1) Its inner 12-act landing page scrolls vertically inside the browser frame
@@ -111,7 +111,7 @@ const DECK: DeckBrowserTheme[] = [
     pageBg: "bg-[#020806]",
     pageText: "text-emerald-50",
     accentPill: "bg-emerald-400 text-slate-950 font-extrabold",
-    heroTitle: "Book 40+ Qualified Local Estimates in 30 Days—Guaranteed.",
+    heroTitle: "Book 40+ Qualified Local Estimates in 30 Days, Guaranteed.",
     heroSub:
       "Floating capsule HUD, live emerald pulse indicator, value-stack deliverables, and urgency dock.",
     kpis: [
@@ -128,7 +128,7 @@ const DECK: DeckBrowserTheme[] = [
       {
         tag: "STAGE 11 · INSTANT LEAD CAPTURE",
         heading: "Direct CRM Kanban & Deal Creation on Every Submission",
-        note: "Zero webhook glue — writes straight to CRM pipeline",
+        note: "Zero webhook glue, writes straight to CRM pipeline",
       },
     ],
     footerCta: "Claim Territory Availability Check →",

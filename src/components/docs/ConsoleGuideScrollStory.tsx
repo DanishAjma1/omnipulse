@@ -16,7 +16,7 @@ import {
 import { Badge } from "@/components/ui/Badge";
 
 /**
- * DOCS SCROLL STORY — Philosophy: "Natural-Scroll Engineering Blueprint + Sticky Live HTTP Inspector"
+ * DOCS SCROLL STORY | Philosophy: "Natural-Scroll Engineering Blueprint + Sticky Live HTTP Inspector"
  * Unlike Marketing/Pricing/Platform locked viewports, technical documentation lets operators
  * read at their own vertical scroll pace on the left while a pinned protocol inspector on the
  * right morphs live request headers, middleware pipelines, and JSON response envelopes via
@@ -86,7 +86,7 @@ Content-Type: application/json
     parameters: [
       { name: "currentPassword", type: "string", rule: "Re-authenticated before key rotation" },
       { name: "mccId", type: "string", rule: "10-digit Google Manager ID (XXX-XXX-XXXX)" },
-      { name: "developerToken", type: "string", rule: "20–32 URL-safe chars, masked on GET" },
+      { name: "developerToken", type: "string", rule: "20 to 32 URL-safe chars, masked on GET" },
     ],
     pipeline: ["Bcrypt Re-Auth", "12B IV + GCM Seal", "Zero-Plaintext DTO"],
     requestSnippet: `PUT /api/v1/settings/google-credentials HTTP/1.1
@@ -203,7 +203,7 @@ Authorization: Bearer <client_portal_jwt>
   "data": {
     "scope": "RATIONED_CAMPAIGNS",
     "items": [
-      { "id": "cmp_881", "name": "Brand Search — US", "roas": 5.42 },
+      { "id": "cmp_881", "name": "Brand Search (US)", "roas": 5.42 },
       { "id": "cmp_884", "name": "PMax Lead Gen", "roas": 4.18 }
     ]
   }

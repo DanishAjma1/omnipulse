@@ -29,7 +29,7 @@ const AD_GROUP_ROWS = [
     impr: "19,410",
     ctr: "4.18%",
     cost: "PKR 8,120",
-    brand: "—",
+    brand: "-",
     loc: "Baku, Azerbaijan",
     clicks: "811",
     convRate: "5.20%",
@@ -44,7 +44,7 @@ const AD_GROUP_ROWS = [
     impr: "11,280",
     ctr: "3.91%",
     cost: "PKR 4,650",
-    brand: "—",
+    brand: "-",
     loc: "All territories",
     clicks: "441",
     convRate: "4.65%",
@@ -74,7 +74,7 @@ const AD_GROUP_ROWS = [
     impr: "84,115",
     ctr: "5.64%",
     cost: "PKR 31,220",
-    brand: "—",
+    brand: "-",
     loc: "Schengen, UK",
     clicks: "4,744",
     convRate: "6.88%",
@@ -273,7 +273,7 @@ export function AdsPhase({ p }: { p: Progress }) {
       </text>
       <rect x="822" y="84" width="152" height="28" rx="6" fill="#202124" stroke="#3c4043" />
       <text x="834" y="102" fill="#e8eaed" fontSize="10.5">
-        Oct 13 – Nov 11, 2026 ▾
+        Oct 13 to Nov 11, 2026 ▾
       </text>
       <text x="986" y="102" fill="#8ab4f8" fontSize="10.5" fontWeight="600">
         ‹   ›   Show last 30 days
