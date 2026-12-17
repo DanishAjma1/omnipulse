@@ -68,7 +68,9 @@ export const ONBOARDING_STORAGE_KEY = "omnipulse_onboarding_v1";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ||
-  "http://localhost:4100/api/v1";
+  (process.env.NODE_ENV === "production"
+    ? "https://omnipulse-agency-console.vercel.app/api/v1"
+    : "http://localhost:4100/api/v1");
 
 export interface StripeSetupSession {
   mode: "stripe" | "sandbox";

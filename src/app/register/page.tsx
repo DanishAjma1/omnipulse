@@ -214,19 +214,26 @@ export default function RegisterPage() {
       );
 
       window.localStorage.removeItem(ONBOARDING_STORAGE_KEY);
+      const fallbackConsoleLoginUrl =
+        process.env.NODE_ENV === "production"
+          ? "https://omnipulse-agency-console.vercel.app/login"
+          : "http://localhost:5173/login";
+      const resolvedLoginUrl =
+        result.consoleLoginUrl &&
+        !(
+          process.env.NODE_ENV === "production" &&
+          result.consoleLoginUrl.includes("localhost")
+        )
+          ? result.consoleLoginUrl
+          : fallbackConsoleLoginUrl;
+
       setCompletionInfo({
-        consoleLoginUrl:
-          result.consoleLoginUrl ||
-          (process.env.NODE_ENV === "production"
-            ? "https://omnipulse-agency-console.vercel.app/login"
-            : "http://localhost:5173/login"),
+        consoleLoginUrl: resolvedLoginUrl,
         tenantName: result.tenant.name,
       });
 
       window.setTimeout(() => {
-        window.location.assign(
-          result.consoleLoginUrl || "http://localhost:5173/login"
-        );
+        window.location.assign(resolvedLoginUrl);
       }, 1500);
     } catch (err) {
       setBannerError(toFriendlyCredentialMessage(err, "register"));
