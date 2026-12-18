@@ -8,15 +8,30 @@ const DOC_TOPICS = [
   {
     id: "onboarding-byok",
     title: "Architecture & BYOK Onboarding",
-    lead: "Multi-tenant agency isolation with Bring-Your-Own-Key (BYOK) encryption.",
+    lead: "Zero-shared-credential multi-tenant agency isolation with Bring-Your-Own-Key (BYOK) encryption.",
     sections: [
       {
         heading: "Two-Step Registration & Email OTP",
-        body: "New agency tenants register at /register. Step 1 dispatches a 6-digit verification code via the local-array SMTP queue (falling back to Resend if configured). Step 2 collects your 10-digit Google Ads MCC ID, Developer Token, and Gemini API Key, encrypting all credentials at rest using AES-256-GCM before provisioning your Admin account.",
+        body: "New agency tenants register at /register. Step 1 dispatches a 6-digit verification code via the SMTP mail queue. Step 2 collects your 10-digit Google Ads MCC ID, Developer Token, and optional Gemini API Key, encrypting every tenant secret at rest using AES-256-GCM in PostgreSQL before provisioning your Admin account.",
       },
       {
-        heading: "Global Client Scope",
-        body: "Every workspace view, Campaigns, CRM, and Analytics, respects the global Client Scope selector in the top header, allowing account managers to switch between All Clients or a single client company instantaneously.",
+        heading: "Global Client Scope & Live Notification Bell",
+        body: "Every workspace view, Campaigns, CRM, and Analytics, respects the global Client Scope selector in the top header. Real-time unread notification badges and audio alerts notify operators immediately on incoming funnel leads, client change requests, MCC sync completions, live funnel publishes, and completed SEO audits.",
+      },
+    ],
+  },
+  {
+    id: "control-room-analytics",
+    title: "Executive Control Room & 8-Color Telemetry",
+    lead: "Whole-platform summary charts separated cleanly from dedicated client ad account pulls.",
+    sections: [
+      {
+        heading: "Executive Control Room (/admin/dashboard)",
+        body: "Your opening dashboard presents a unified, multi-color 8-palette summary across the entire agency workspace: Revenue Pipeline by Stage, Trello Team Tasks Velocity, Funnel Conversion & Lead Attribution, SEO Health & Outreach Delivery, and 14-day Cross-Platform Activity.",
+      },
+      {
+        heading: "Dedicated Client Analytics & MCC Sync (/admin/analytics)",
+        body: "Pulling Google Ads MCC sub-account analytics and drilling into client-by-client spend, ROAS, CPA, and conversion curves lives on its own dedicated Client Analytics page so the Executive Control Room stays fast and focused.",
       },
     ],
   },
@@ -27,7 +42,7 @@ const DOC_TOPICS = [
     sections: [
       {
         heading: "Editable Agency Role Presets",
-        body: "Under Administration → Team, Roles & Limits (/admin/team), Admins can use built-in presets, SEO Developer, Outreach & Automation, Media Buyer (Ads), and Content & Social Manager, or define custom roles from scratch.",
+        body: "Under Administration -> Team & Managers (/admin/team), Admins can use built-in presets, SEO Developer, Outreach & Automation, Media Buyer (Ads), and Content & Social Manager, or define custom roles from scratch.",
       },
       {
         heading: "Multi-Role Assignment & Dummy Passwords",
@@ -42,15 +57,57 @@ const DOC_TOPICS = [
   {
     id: "ads-workspace",
     title: "Unified Ads Workspace",
-    lead: "Cross-platform Google Ads and Meta Ads management in a single tabbed hierarchy.",
+    lead: "Cross-platform Google Ads and Meta Ads management in a nested 4-tier hierarchy.",
     sections: [
       {
-        heading: "4-Tier Tabbed Navigation",
-        body: "The Ads Workspace (/campaigns/workspace) unifies Campaigns, Ad Groups / Ad Sets, Ads & Creatives, and Asset Groups (PMax) with URL-synced tabs so teams can drill down without losing context.",
+        heading: "4-Tier Nested Hierarchy",
+        body: "The Ads Workspace (/campaigns/workspace) nests Campaigns (/campaigns), Ad Groups (/ad-groups), Ads & Creatives (/ads), and Asset Groups for PMax (/asset-groups) cleanly so media buyers drill down from high-level spend to individual creatives without losing context.",
       },
       {
         heading: "Campaign Studio & MCC Sync",
-        body: "Launch Google Search, Performance Max, Smart Campaigns, or Meta Campaigns/AdSets/Ads from /campaigns/create. Automated nightly syncs (01:00) and on-demand MCC syncs keep spend, ROAS, CPA, and conversion telemetry current.",
+        body: "Launch Google Search, Performance Max, Smart Campaigns, or Meta Campaigns, Ad Sets, and Ads from /campaigns/create. Automated nightly syncs (01:00) and on-demand MCC syncs keep spend, ROAS, CPA, and conversion telemetry current.",
+      },
+    ],
+  },
+  {
+    id: "crm-and-leads",
+    title: "Lead Contacts 360°, Deals & Trello Tasks",
+    lead: "End-to-end agency CRM pipeline from lead intake and multi-currency deals to Trello-grade delivery boards.",
+    sections: [
+      {
+        heading: "Lead Contacts & Client Registration 360° (/crm/contacts)",
+        body: "Track every prospect and registered client in one unified 360° directory with KPI summary cards, UTM/GCLID funnel attribution badges, Meeting Requested slot alerts, activity timelines, and proof-backed SMTP outreach directly from the 360° slide-over drawer.",
+      },
+      {
+        heading: "Multi-Currency Deals Pipeline & 1-Click Playbooks (/crm/deals)",
+        body: "Manage opportunities across non-overlapping Kanban columns or table views with deal purpose, multi-currency budgets (USD, EUR, GBP, PKR, AED, CAD, AUD), searchable lead contact linking, priority badges, and target close dates. Spawn a 4-card Trello delivery playbook or convert a won deal into a Portal Client with an automated SMTP welcome email in one click.",
+      },
+      {
+        heading: "Trello-Grade Team Tasks Workspace (/crm/tasks)",
+        body: "Coordinate employee execution across Todo, In Progress, Blocked, Client Review, and Done columns (plus Calendar view). Every card supports color covers, custom labels, checklists with progress bars, file/link attachments, threaded @team comments that trigger Notification Bell alerts, reusable card templates, and rich work-completed descriptions.",
+      },
+      {
+        heading: "Public Quote Form (/request-quote)",
+        body: "Unauthenticated prospects can submit custom project briefs and requirements via /request-quote, routing straight into the agency Quote Form Inbox (/admin/leads) via SMTP notifications.",
+      },
+    ],
+  },
+  {
+    id: "funnel-studio",
+    title: "End-to-End Funnel Studio & Smart Scheduler",
+    lead: "Responsive 400vh+ scroll-story landing funnels wired straight into Lead Contacts 360°, Deals, and Meeting Scheduling.",
+    sections: [
+      {
+        heading: "Sticky Split Workspace & Real-Time Live Preview",
+        body: "Browse and manage funnels in /admin/funnels or launch new builds in /admin/funnels/new. The sticky left builder/editor scrolls independently while the pinned live preview iframe transforms instantaneously on every template, palette, navbar, hero, or footer selection.",
+      },
+      {
+        heading: "6 Lead Capture Templates & Custom or Built-In CRM Scheduler",
+        body: "Pick from 6 conversion-ready intake templates (Quick Lead, Book a Call, Qualified Lead, Quote Request, Free Audit Request, and Webinar Signup). Connect any custom scheduler URL (Calendly, Cal.com, HubSpot, Google) with prefilled attendee info and a backup-time fallback, or leave the URL empty to automatically run the built-in CRM Scheduler collecting preferred slots, backup timing suggestions, timezone, format, and duration.",
+      },
+      {
+        heading: "3 Trending Marketing Navbars, 3 Hero Layouts & 6 Color Themes",
+        body: "Style every funnel with 3 responsive marketing navbars (Floating Capsule Pill, Announcement Ribbon + Authority Bar, Frosted Command Bar with desktop links and mobile hamburger drawer), 3 Hero layouts (Background Picture, 2-Aside Content + Pic, Content-Heavy Bento), 3 Footer architectures, 6 color themes, and up to 3 persistent Vercel Blob CDN visuals.",
       },
     ],
   },
@@ -65,52 +122,22 @@ const DOC_TOPICS = [
       },
       {
         heading: "Deliverable Approvals & Change Requests",
-        body: "Inside /portal/analytics, clients can switch between Ad Performance, Approvals (to Approve or Request Changes with a note on items in CLIENT_REVIEW), and Request Campaign Change tickets.",
-      },
-    ],
-  },
-  {
-    id: "crm-and-leads",
-    title: "CRM Contacts & Quote Inbox",
-    lead: "Centralized client records, external meeting links, and public quote intake.",
-    sections: [
-      {
-        heading: "Contacts 360° & External Meetings",
-        body: "Manage leads and client contacts in /crm/contacts with full activity timelines. Attach external meeting links (Google Meet, Microsoft Teams, Zoom, or Calendly) directly to deals and tasks for one-click joining.",
-      },
-      {
-        heading: "Public Quote Form",
-        body: "Unauthenticated prospects can submit project briefs and file attachments via /request-quote, which route directly into the agency Quote Form Inbox (/admin/leads).",
-      },
-    ],
-  },
-  {
-    id: "funnel-studio",
-    title: "Scroll-Story Funnel Studio",
-    lead: "High-converting 400vh+ landing funnels with live iframe preview and Vercel Blob media.",
-    sections: [
-      {
-        heading: "Dedicated List & Streamlined Creator",
-        body: "Browse, search, and preview all funnels in /admin/funnels, or create a new funnel in /admin/funnels/new with a clear mode banner so you always know whether you are creating or editing.",
-      },
-      {
-        heading: "3x3x3 Layout Variants & 6 Color Themes",
-        body: "Customize every funnel with 3 Navbar designs (Elastic max-w-9/12, Full-Screen Minimal, Frosted Glass), 3 Hero layouts (Background Picture, 2-Aside Content + Pic, Content-Heavy), 3 Footer designs, and 6 modern color themes.",
+        body: "Inside /portal/analytics, clients can switch between Ad Performance, Approvals (to Approve or Request Changes with notes on tasks in CLIENT_REVIEW), and Request Campaign Change tickets.",
       },
     ],
   },
   {
     id: "seo-and-outreach",
-    title: "SEO Crawler & Email Outreach",
-    lead: "Worker-thread technical SEO audits and rate-limited cold email campaigns.",
+    title: "Instant-Queue SEO Audits & Email Outreach",
+    lead: "Zero-wait background technical SEO crawls and rate-limited email sequences.",
     sections: [
       {
-        heading: "Asynchronous SEO Audits",
-        body: "Enqueue multi-page website crawls in /admin/seo powered by a bounded Worker Thread pool. Inspect issues in a slide-over drawer and export CSV or sitemap.xml reports.",
+        heading: "Queue-First Asynchronous SEO Audits (/admin/seo)",
+        body: "Submit any client domain and keep working immediately. Audits queue instantaneously in the background Worker Thread pool while status cards update live on screen, complete with slide-over issue breakdowns, CSV exports, and one-click sitemap.xml generation.",
       },
       {
-        heading: "Tracked Email Outreach",
-        body: "Import contacts, compose sequences, and monitor open, click, and unsubscribe events in /admin/outreach backed by Resend and Svix-verified webhooks.",
+        heading: "Tracked Email Outreach (/admin/outreach)",
+        body: "Import contacts, compose multi-step sequences, and monitor delivery, open, click, and unsubscribe telemetry backed by SMTP and Svix-verified webhooks.",
       },
     ],
   },

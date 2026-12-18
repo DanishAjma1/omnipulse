@@ -745,44 +745,44 @@ export default function HomePage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
-              title: "Google MCC Matrix",
-              desc: "Multi-account child sync, 30-day rolling cache & 01:00 auto-refresh.",
-              href: "/docs#mcc-sync",
+              title: "Executive Control Room",
+              desc: "8-color whole-platform summary charts across revenue, tasks, funnels & SEO.",
+              href: "/docs#control-room-analytics",
             },
             {
-              title: "3-Tier Campaign Studio",
-              desc: "Create Search RSAs, PMax Asset Groups & Meta Ad Sets from one form.",
-              href: "/docs#campaign-studio",
+              title: "Unified Ads Workspace",
+              desc: "4-tier Campaigns, Ad Groups, Creatives & PMax Asset Groups + MCC sync.",
+              href: "/docs#ads-workspace",
             },
             {
-              title: "400vh+ Funnel Studio",
-              desc: "3 bespoke templates, click-to-edit sandbox iframe & 3 Vercel Blob slots.",
+              title: "End-to-End Funnel Studio",
+              desc: "6 lead capture templates, custom or built-in CRM scheduler & 3x3x3 layouts.",
               href: "/docs#funnel-studio",
             },
             {
-              title: "Worker-Thread SEO",
-              desc: "Non-blocking Chromium/Cheerio site audits + 1-click XML sitemaps.",
-              href: "/docs#seo-engine",
+              title: "Lead 360° & Deals CRM",
+              desc: "Multi-currency deal pipeline, UTM attribution & 1-click client onboarding.",
+              href: "/docs#crm-and-leads",
             },
             {
-              title: "Resend Cold Outreach",
-              desc: "Burst-safe p-limit(2) sequences + live Svix open/click webhooks.",
-              href: "/docs#outreach-webhooks",
+              title: "Trello-Grade Team Tasks",
+              desc: "Checklists, color covers, labels, @team comments, templates & calendar view.",
+              href: "/docs#crm-and-leads",
             },
             {
-              title: "Admin · Manager · Client",
-              desc: "Optional Manager ops access with strict Billing & Deep-Dive firewall.",
-              href: "/docs#role-simulator",
+              title: "Instant-Queue SEO & Mail",
+              desc: "Zero-wait Worker-Thread site audits, XML sitemaps & tracked email sequences.",
+              href: "/docs#seo-and-outreach",
             },
             {
-              title: "Zero-Knowledge Vault",
-              desc: "AES-256-GCM encrypted Developer & OAuth tokens with password gate.",
-              href: "/security",
+              title: "Custom Roles & Limits",
+              desc: "Multi-role employee RBAC, per-module caps & instant notification bell alerts.",
+              href: "/docs#team-roles-limits",
             },
             {
-              title: "Rationed Client Portals",
-              desc: "Custom-domain client dashboards scoped via ClientAdAllocation.",
-              href: "/docs#rbac-portals",
+              title: "Zero-Knowledge Portals",
+              desc: "AES-256-GCM BYOK vault + white-label client portals with deliverable sign-off.",
+              href: "/docs#client-portals-approvals",
             },
           ].map((mod) => (
             <Link

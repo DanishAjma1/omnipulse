@@ -209,6 +209,48 @@ Authorization: Bearer <client_portal_jwt>
   }
 }`,
   },
+  {
+    id: "spec-funnel-crm-scheduler",
+    specCode: "SPEC 06 // END-TO-END FUNNEL CAPTURE & SMART SCHEDULER",
+    method: "POST",
+    endpoint: "/api/v1/crm/public/capture/schedule",
+    status: "200 OK",
+    latency: "21ms",
+    title: "Lead 360° Deduplication, Multi-Slot Scheduling & Trello Task Spawn",
+    rationale:
+      "Public funnel submissions deduplicate CrmCompany records per tenant, attach UTM/GCLID attribution to Lead Contacts 360°, open a Deal, and either embed a prefilled third-party calendar or capture preferred + backup meeting slots straight into an urgent Trello card on the Team Tasks Board.",
+    parameters: [
+      { name: "funnelIdOrSlug", type: "string", rule: "Resolves published tenant funnel & capture template" },
+      { name: "preferredStart", type: "ISO-8601", rule: "Primary requested slot + IANA timezone" },
+      { name: "alternativeStarts", type: "ISO-8601[]", rule: "1 to 2 backup timing suggestions if busy" },
+    ],
+    pipeline: ["Lead 360° + Deal Sync", "Slot & Deadline Persist", "Trello Task + Bell Alert"],
+    requestSnippet: `POST /api/v1/crm/public/capture/schedule HTTP/1.1
+Content-Type: application/json
+
+{
+  "funnelIdOrSlug": "q1-strategy-call",
+  "contactId": "cnt_94a81f",
+  "dealId": "dl_302c9b",
+  "scheduling": {
+    "preferredStart": "2026-12-21T15:00:00.000Z",
+    "alternativeStarts": ["2026-12-22T17:00:00.000Z"],
+    "timezone": "America/New_York",
+    "durationMin": 30,
+    "meetingType": "VIDEO"
+  }
+}`,
+    responseSnippet: `{
+  "success": true,
+  "message": "Meeting request recorded",
+  "error": null,
+  "data": {
+    "scheduled": true,
+    "summary": "VIDEO (30m) · Preferred: 2026-12-21T15:00:00.000Z (America/New_York)",
+    "taskSpawned": true
+  }
+}`,
+  },
 ];
 
 const METHOD_BADGE: Record<SpecSection["method"], string> = {
@@ -257,7 +299,7 @@ export function ConsoleGuideScrollStory() {
               Read the Request Lifecycle as Code.
             </h2>
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Scroll naturally through the five architectural specifications on
+              Scroll naturally through the six architectural specifications on
               the left. The pinned protocol inspector on the right updates live
               with the exact HTTP headers, middleware gates, and JSON envelope.
             </p>
