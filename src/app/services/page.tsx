@@ -413,19 +413,19 @@ export default function ServicesPage() {
             </div>
           </BentoCard>
 
-          {/* FEATURE 4: Outreach & Funnels - Span 7 */}
+          {/* FEATURE 4: End-to-End Funnels, CRM & Trello Tasks - Span 7 */}
           <BentoCard
             className="lg:col-span-7 flex flex-col justify-between"
             icon={<Send className="w-5 h-5" />}
-            badge={<Badge variant="brand">Automated Lead Generation</Badge>}
-            title="Hands-Off Local Ads, Outreach & CRM Funnels"
-            description="Combine automated lead generation funnels and hands-off local ad targeting with Resend cold outreach bursts and instant bidirectional CRM syncing."
+            badge={<Badge variant="brand">End-to-End Funnels &amp; Native CRM</Badge>}
+            title="6-Template Funnel Capture, Smart Scheduler & Trello Delivery"
+            description="Capture leads with 6 conversion templates, route visitors into your custom calendar or built-in backup-slot CRM scheduler, and manage multi-currency Deals and Trello-style Team Tasks in one loop."
             footer={
               <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-400">
                 <span className="flex items-center gap-1.5 text-emerald-500">
-                  <CheckCircle2 className="w-4 h-4" /> DKIM / SPF / DMARC verified
+                  <CheckCircle2 className="w-4 h-4" /> Lead 360° + Multi-Currency Deals
                 </span>
-                <span>Webhooks & CRM Ingestion</span>
+                <span>Built-In Scheduler &amp; Trello Playbooks</span>
               </div>
             }
           >

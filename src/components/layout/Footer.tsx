@@ -22,9 +22,10 @@ export function Footer() {
             </Link>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-sm leading-relaxed">
               The closed-loop revenue and ad-operations platform for agencies,
-              local businesses, and global brands. Unify Google Ads MCC,
-              400vh+ Scroll-Story Funnels, Worker-Thread SEO, Resend Outreach,
-              and White-Label Client Portals.
+              local businesses, and global brands. Unify the 8-Color Executive
+              Control Room, Google Ads MCC, End-to-End Funnels with Smart
+              Scheduling, Lead 360° &amp; Trello Tasks, Instant-Queue SEO, and
+              White-Label Client Portals.
             </p>
             <Link
               href="/security#status"
@@ -51,15 +52,23 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#funnels"
+                  href="/docs#funnel-studio"
                   className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  400vh+ Funnel Studio
+                  End-to-End Funnel Studio
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/docs#rbac-portals"
+                  href="/docs#crm-and-leads"
+                  className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                >
+                  Lead 360°, Deals &amp; Tasks
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/docs#client-portals-approvals"
                   className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
                   Client Portal System
@@ -67,7 +76,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/docs#seo-engine"
+                  href="/docs#seo-and-outreach"
                   className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
                   SEO Crawler &amp; Outreach
@@ -92,18 +101,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/docs#role-simulator"
+                  href="/docs#control-room-analytics"
                   className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  Admin · Manager · Client Roles
+                  Executive Control Room
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/docs#api-webhooks"
+                  href="/docs#team-roles-limits"
                   className="text-zinc-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                 >
-                  API &amp; Webhook Reference
+                  Team, Roles &amp; Limits
                 </Link>
               </li>
               <li>

@@ -302,10 +302,10 @@ function BrowserCardWrapper({
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-current/20 p-5">
               <div>
                 <p className="font-mono text-[10px] uppercase opacity-65">
-                  ACT 12 · CONVERSION &amp; CRM INGESTION
+                  ACT 12 · 6 CAPTURE TEMPLATES &amp; SMART SCHEDULER
                 </p>
                 <p className="text-sm font-bold mt-0.5">
-                  3 Vercel Blob Visual Slots • Auto JSON-LD &amp; OpenGraph SEO
+                  Calendly / Built-In Backup-Slot Scheduler • Lead 360° &amp; Deal Sync
                 </p>
               </div>
               <span className={`rounded-xl px-4 py-2 text-xs font-bold ${theme.accentPill}`}>
@@ -347,7 +347,7 @@ export function FunnelStudioShowcaseStory() {
             Watch Each Landing Architecture Scroll, Then Peel Away.
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-            Switch themes live in the studio without losing a single headline, link, or uploaded Blob image.
+            6 lead capture templates, 3 trending marketing navbars, 3 hero layouts, 6 palettes, and built-in or custom meeting scheduling.
           </p>
         </div>
 
