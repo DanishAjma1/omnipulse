@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, servicePageJsonLd, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title:
     "Services & Platform Architecture • White-Label Portals, Local Ad Automation & CRM Analytics",
   description:
     "Explore OmniPulse architecture: white-label client portals for scaling marketing agencies, hands-off local ads and automated lead generation for local businesses, and encrypted data ownership with bidirectional CRM syncing and deep analytics for global brands.",
+  alternates: {
+    canonical: "/services",
+  },
   keywords: [
     "white-label agency software",
     "client reporting portals custom CNAME",
@@ -17,7 +22,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    url: "https://omnipulse.io/services",
+    url: `${SITE_URL}/services`,
     siteName: "OmniPulse",
     title:
       "OmniPulse Services • White-Label Portals, Automated Local Ads & Enterprise Data Ownership",
@@ -31,5 +36,16 @@ export default function ServicesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={servicePageJsonLd()} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

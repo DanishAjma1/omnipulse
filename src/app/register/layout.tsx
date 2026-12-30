@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Start Your 7-Day Free Trial • Multi-Tenant Workspace Provisioning",
+  title: "Launch Free BYOK Workspace • Multi-Tenant Onboarding",
   description:
-    "Launch your isolated OmniPulse workspace in minutes. Start with our 7-day Starter free trial backed by AES-256-GCM Google Ads Developer Token encryption and instant white-label provisioning.",
+    "Provision your isolated OmniPulse workspace in minutes with 6-digit email OTP verification and AES-256-GCM encrypted Google Ads MCC credentials—no credit card required.",
+  alternates: {
+    canonical: "/register",
+  },
+  robots: {
+    index: false,
+    follow: true,
+  },
   openGraph: {
     type: "website",
-    url: "https://omnipulse.io/register",
+    url: `${SITE_URL}/register`,
     siteName: "OmniPulse",
-    title: "Register on OmniPulse • Launch Your Marketing Operations Workspace",
+    title: "Register on OmniPulse • Launch Your Encrypted Agency Workspace",
     description:
-      "Verify your work email, encrypt your Google Ads MCC credentials, and activate your 7-day free trial on the Starter plan.",
+      "Verify your work email, seal your Google Ads MCC credentials with AES-256-GCM, and launch your Agency Console immediately.",
   },
 };
 
